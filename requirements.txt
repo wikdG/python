@@ -1,0 +1,17 @@
+asgiref
+babel
+bcrypt
+blinker
+click
+cryptography
+Flask
+itsdangerous
+Jinja2
+MarkupSafe
+packaging
+pyasyncore
+pyinotify
+pyOpenSSL
+python-dotenv
+Werkzeug
+wheel
