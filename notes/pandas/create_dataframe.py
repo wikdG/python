@@ -9,4 +9,4 @@ scratch_data = {
 }
 # Convert the dictionary to a DataFrame and save it to a CSV file
 scratch_data = pd.DataFrame(scratch_data)
-scratch_data.to_csv("scratch_data.csv")
+#scratch_data.to_csv("scratch_data.csv")
