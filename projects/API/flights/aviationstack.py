@@ -3,32 +3,29 @@ import requests
 import json
 from pathlib import Path
 
-# Continue fetching flights, airports, airlines, airplanes, cities...
-# last offset = 'offset': 900
-# Before END OF JUNE 2 more calls left. 
 
 END_POINT = 'https://api.aviationstack.com/v1'
-API_KEY = os.getenv('AVIATIONSTACK_API_KEY')
+API_KEY = os.getenv('API_KEY')
 
 if not API_KEY:
-    raise RuntimeError("Missing AVIATIONSTACK_API_KEY environment variable")
-# if "Wrote records" < 100 then eliminate from request
+    raise RuntimeError("Missing API_KEY environment variable")
+
 endpoints = [
     "flights",
     "airports",
     "airlines",
     "airplanes",
-    #"aircraft_types",
+    "aircraft_types",
     "cities",
-    #"countries",
-    #"taxes",
+    "countries",
+    "taxes",
 ]
 
-# offset 100 intervals. 
+
 params = {
   'access_key': API_KEY,
   'limit': 100,
-  'offset': 900
+  'offset': 100
 }
 
 for endpoint in endpoints:

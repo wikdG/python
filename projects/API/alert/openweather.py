@@ -14,8 +14,8 @@ daily_endpoint = "https://api.openweathermap.org/data/2.5/weather"
 API_KEY = os.getenv('API_KEY')
 
 params = {
-    "lat": 24.0411,
-    "lon": 45.3083,
+    "lat": 15.9654,
+    "lon": 103.4270,
     "units": "metric",
     "appid": API_KEY,
 }

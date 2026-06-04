@@ -17,4 +17,4 @@ def generate_phonetics(input_word):
 
 if __name__ == "__main__":
     word = str(input("Enter a word: ").upper())
-    print(generate_phonetics(word))
+    generate_phonetics(word)

@@ -6,8 +6,8 @@ import time
 myEmail = ""
 myPassword = ""
 
-myLat = 60.173495
-myLong = 24.935450
+myLat = 15.9654
+myLong = 103.4270
 
 
 def isIssOverhead():
@@ -16,10 +16,8 @@ def isIssOverhead():
     data = response.json()
     issLatitude = float(data["iss_position"]["latitude"])
     issLongitude = float(data["iss_position"]["longitude"])
-    issPosition = (issLongitude, issLatitude)
-    print(issPosition)
 
-    if myLat - 5 <= issLatitude >= myLat + 5 and myLong - 5 <= issLatitude >= myLong + 5:
+    if myLat - 5 <= issLatitude <= myLat + 5 and myLong - 5 <= issLongitude <= myLong + 5:
         return True
 
 
@@ -34,7 +32,7 @@ def isNight():
     data = response.json()
     sunrise = int(data["results"]["sunrise"].split("T")[1].split(":")[0])
     sunset = int(data["results"]["sunset"].split("T")[1].split(":")[0])
-    timeNow = datetime.now()
+    timeNow = datetime.now().hour
 
     if timeNow >= sunset or timeNow <= sunrise:
         return True
@@ -43,11 +41,11 @@ def isNight():
 while True:
     time.sleep(60)
     if isIssOverhead() and isNight():
-        connection = smtplib.SMTP("smtp.gmail.com")
+        connection = smtplib.SMTP("smtp.gmail.com", 587)
         connection.starttls()
         connection.login(myEmail, myPassword)
         connection.sendmail(
             from_addr=myEmail,
             to_addrs=myEmail,
-            msg="Subject:Look up👆🏽\n\nThe ISS is above you in the sky"
+            msg="Subject:Look up 👆🏽\n\n🚀"
         )
