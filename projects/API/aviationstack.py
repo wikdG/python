@@ -29,7 +29,7 @@ params = {
 }
 
 for endpoint in endpoints:
-    print(f"Fetching {endpoint}...")
+    print(f"Going through {endpoint}...")
 
     response = requests.get(
         f"{END_POINT}/{endpoint}",
@@ -60,4 +60,4 @@ for endpoint in endpoints:
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(saved_response, file, indent=4, ensure_ascii=False)
 
-    print(f"Wrote {len(new_items)} new records to {filename}")
+    print(f" {len(new_items)} new records added to {filename}")
