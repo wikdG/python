@@ -45,7 +45,7 @@ def main() -> None:
     stock_data = requests.get(ALPHA_URL, params=stock_params, timeout=30).json()
     ts = stock_data.get("Time Series (Daily)")
     if not ts:
-        # { "Note": ... } or { "Error Message": ... } on failures/rate limits.
+        # { "Error Message": ... } on failures/rate limits.
         raise RuntimeError(f"Unexpected Alpha Vantage response: {stock_data}")
 
     d0, c0, d1, c1 = latest_two_closes(ts)
@@ -62,7 +62,7 @@ def main() -> None:
         "pageSize": 5,            
         "language": "en",         
     }
-    headers = {"X-Api-Key": NEWS_API_KEY}  # supported alternative to apiKey param :contentReference[oaicite:9]{index=9}
+    headers = {"X-Api-Key": NEWS_API_KEY}
 
     news_data = requests.get(NEWS_URL, params=news_params, headers=headers, timeout=30).json()
     articles = news_data.get("articles", [])[:10]
